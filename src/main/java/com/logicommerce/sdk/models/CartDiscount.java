@@ -56,4 +56,12 @@ public interface CartDiscount {
 	 * @return a {@link Double} object
 	 */
 	double getValueWithTaxes();
+
+	/**
+	 * Get the amount of this discount.
+	 * 
+	 * @since 	2.9.2
+	 * @return a {@link Double} object
+	 */
+	double getAmount();
 }
