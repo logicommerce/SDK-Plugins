@@ -15,6 +15,7 @@ Los recursos se definen basándose en la anotación *@Resource* como propiedad d
 - *[LocationResource](APIReference/Resources/LocationResource.md)*: Para acceder a datos de localización e idioma.
 - *[SettingsResource](APIReference/Resources/SettingsResource.md)*: Consulta los datos de configuración de la tienda.
 - *[AtomicSharedStorage](APIReference/Resources/AtomicSharedStorage.md)*: Almacén de valores compartido por todos los nodos, con caducidad y operaciones atómicas, para coordinar peticiones simultáneas.
+- *[PublicAssets](APIReference/Resources/PublicAssets.md)*: Guarda ficheros públicos del plugin (scripts, hojas de estilo y letras), nombrados por la huella de su contenido y servidos por el CDN de la plataforma en una dirección que no cambia nunca. Disponible desde la versión 2.10.0.
 - *[BasketResource](APIReference/Resources/BasketResource.md)*: Crea, lee, modifica y elimina cestas de invitado a partir de su token, en un contexto que no depende de la petición.
 - *[OrderResource](APIReference/Resources/OrderResource.md)*: Lee pedidos del comercio (una página filtrada, o uno por id o por número de documento), también desde el consumidor de colas. Cada pedido trae el resumen de sus devoluciones (con su número de documento) y sus envíos (con su id), que se leen completos con *RMAResource* y *ShipmentResource*.
 - *[UserResource](APIReference/Resources/UserResource.md)*: Lee un usuario registrado por su email, con todas las cuentas a las que pertenece y los datos de facturación (NIF/CIF/NIE) de cada una. Disponible desde la versión 2.9.1.

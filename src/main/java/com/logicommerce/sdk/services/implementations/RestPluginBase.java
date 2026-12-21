@@ -9,6 +9,7 @@ import com.logicommerce.sdk.lib.router.RouterClientException;
 import com.logicommerce.sdk.models.PluginEndpointRequest;
 import com.logicommerce.sdk.models.PluginEndpointResponse;
 import com.logicommerce.sdk.models.implementations.PluginEndpointResponseImpl;
+import com.logicommerce.sdk.resources.MultipartPart;
 import com.logicommerce.sdk.services.ApiPluginsService;
 import com.logicommerce.sdk.services.PluginServiceException;
 
@@ -133,6 +134,17 @@ public abstract class RestPluginBase implements ApiPluginsService {
 	 */
 	protected ApiPluginsAuthenticationType getAuthenticationType() {
 		return currentRequest.getAuthenticationType();
+	}
+
+	/**
+	 * Get the parts of the current request when its body is multipart/form-data. File parts keep their bytes as they
+	 * were sent.
+	 *
+	 * @return the parts in the order they were received, empty when the body is not multipart/form-data
+	 * @since 2.10.0
+	 */
+	protected List<MultipartPart> getParts() {
+		return currentRequest.getParts();
 	}
 
 	/**
