@@ -3,11 +3,13 @@ package com.logicommerce.sdk.services.implementations;
 import java.lang.reflect.InvocationTargetException;
 import java.util.List;
 import java.util.Map;
+import com.logicommerce.sdk.enums.ApiPluginsAuthenticationType;
 import com.logicommerce.sdk.lib.router.RestRouter;
 import com.logicommerce.sdk.lib.router.RouterClientException;
 import com.logicommerce.sdk.models.PluginEndpointRequest;
 import com.logicommerce.sdk.models.PluginEndpointResponse;
 import com.logicommerce.sdk.models.implementations.PluginEndpointResponseImpl;
+import com.logicommerce.sdk.resources.MultipartPart;
 import com.logicommerce.sdk.services.ApiPluginsService;
 import com.logicommerce.sdk.services.PluginServiceException;
 
@@ -122,6 +124,27 @@ public abstract class RestPluginBase implements ApiPluginsService {
 	 */
 	protected String getBody() {
 		return currentRequest.getBody();
+	}
+
+	/**
+	 * Get the type of the api-plugins authentication definition that authenticated the current request.
+	 *
+	 * @return the {@link ApiPluginsAuthenticationType}, or null when it is unknown
+	 * @since 2.9.1
+	 */
+	protected ApiPluginsAuthenticationType getAuthenticationType() {
+		return currentRequest.getAuthenticationType();
+	}
+
+	/**
+	 * Get the parts of the current request when its body is multipart/form-data. File parts keep their bytes as they
+	 * were sent. See {@link PluginEndpointRequest#getParts()} for what {@link #getBody()} has in that case.
+	 *
+	 * @return the parts in the order they were received, empty when the body is not multipart/form-data
+	 * @since 2.10.0
+	 */
+	protected List<MultipartPart> getParts() {
+		return currentRequest.getParts();
 	}
 
 	/**
