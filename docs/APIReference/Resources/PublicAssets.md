@@ -1,6 +1,7 @@
 # PublicAssets
 
-Ficheros públicos del plugin que carga el navegador, como los scripts, las hojas de estilo y las letras de una página.
+Ficheros públicos del plugin que carga el navegador, como los scripts, las hojas de estilo, las letras, las animaciones
+y las imágenes de una página.
 Los sirve el CDN de la plataforma, en una dirección pública y absoluta que no cambia nunca. *Disponible desde la versión
 2.10.0.*
 
@@ -10,8 +11,14 @@ extensión. La extensión fija el tipo con que se sirve:
 | Extensión | Tipo |
 |---|---|
 | `js` | `text/javascript` |
+| `json` | `application/json` |
 | `css` | `text/css` |
 | `woff2` | `font/woff2` |
+| `riv` | `application/octet-stream` |
+| `webp` | `image/webp` |
+| `avif` | `image/avif` |
+| `png` | `image/png` |
+| `jpg` | `image/jpeg` |
 
 Como un nombre tiene siempre el mismo contenido, un fichero no cambia nunca y se sirve con caché inmutable. Para saber si
 ya se ha subido un fichero basta con buscarlo por su nombre.
@@ -28,7 +35,7 @@ private PublicAssets publicAssets;
 
 ## Constantes
 
-- **String** NAME_PATTERN: patrón de un nombre válido, `^[0-9a-f]{64}\.(js|css|woff2)$`.
+- **String** NAME_PATTERN: patrón de un nombre válido, `^[0-9a-f]{64}\.(js|json|css|woff2|riv|webp|avif|png|jpg)$`.
 - **int** MAX_FILE_SIZE: tamaño máximo de un fichero en bytes (5 MB).
 
 ## Métodos disponibles

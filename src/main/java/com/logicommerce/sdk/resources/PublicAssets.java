@@ -5,10 +5,10 @@ import java.util.List;
 
 /**
  * <p>Public files of the plugin, served by the CDN of the platform at an address that never changes, such as the
- * scripts, style sheets and fonts that a page loads.</p>
+ * scripts, style sheets, fonts, animations and images that a page loads.</p>
  *
  * <p>A file is named by its content: the SHA-256 of its bytes in lowercase hexadecimal, a dot and its extension, which
- * sets the type it is served with (js, css or woff2). Since a name always has the same content, a file never changes and
+ * sets the type it is served with (js, json, css, woff2, riv, webp, avif, png or jpg). Since a name always has the same content, a file never changes and
  * it is served with an immutable cache. Files are kept apart by commerce and plugin: a plugin cannot read or write the
  * files of another plugin or another commerce.</p>
  *
@@ -20,7 +20,7 @@ public interface PublicAssets {
 	/**
 	 * Pattern of a valid file name.
 	 */
-	String NAME_PATTERN = "^[0-9a-f]{64}\\.(js|css|woff2)$";
+	String NAME_PATTERN = "^[0-9a-f]{64}\\.(js|json|css|woff2|riv|webp|avif|png|jpg)$";
 
 	/**
 	 * Maximum size in bytes of a file.

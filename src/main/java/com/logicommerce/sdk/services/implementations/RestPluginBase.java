@@ -138,7 +138,7 @@ public abstract class RestPluginBase implements ApiPluginsService {
 
 	/**
 	 * Get the parts of the current request when its body is multipart/form-data. File parts keep their bytes as they
-	 * were sent.
+	 * were sent. See {@link PluginEndpointRequest#getParts()} for what {@link #getBody()} has in that case.
 	 *
 	 * @return the parts in the order they were received, empty when the body is not multipart/form-data
 	 * @since 2.10.0
